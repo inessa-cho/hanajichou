@@ -1,0 +1,142 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* -----------------------------------------------------------------
+   花字帖 · 화지 · 먹 · 벚꽃 감성 디자인 토큰
+   Colors are declared in raw hex/oklch below; fonts loaded via
+   <link> tags in src/routes/__root.tsx (see head()).
+   ----------------------------------------------------------------- */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --font-yuji: "Yuji Syuku", "Yuji Boku", "Noto Serif JP", serif;
+  --font-serif-jp: "Noto Serif JP", serif;
+  --font-serif-kr: "Noto Serif KR", "Pretendard", serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Semantic palette from brief */
+  --washi: #f7f0e4;        /* 화지 배경 */
+  --washi-2: #efe6d4;
+  --sumi: #1f2926;         /* 먹색 */
+  --sakura: #e9a5ae;       /* 벚꽃 */
+  --sakura-soft: #f4d6d9;  /* 연분홍 */
+  --sakura-deep: #c47784;
+  --muted-ink: #817b73;    /* 회색 */
+
+  /* Map to shadcn tokens (kept for library components) */
+  --background: var(--washi);
+  --foreground: var(--sumi);
+  --card: #fbf6ec;
+  --card-foreground: var(--sumi);
+  --popover: #fbf6ec;
+  --popover-foreground: var(--sumi);
+  --primary: var(--sumi);
+  --primary-foreground: var(--washi);
+  --secondary: var(--washi-2);
+  --secondary-foreground: var(--sumi);
+  --muted: var(--washi-2);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--sakura-soft);
+  --accent-foreground: var(--sumi);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--washi);
+  --border: rgba(31, 41, 38, 0.12);
+  --input: rgba(31, 41, 38, 0.12);
+  --ring: rgba(196, 119, 132, 0.5);
+}
+
+.dark {
+  color-scheme: light;
+}
+
+@utility font-yuji {
+  font-family: var(--font-yuji);
+  font-weight: 400;
+}
+@utility font-serif-jp {
+  font-family: var(--font-serif-jp);
+}
+@utility font-serif-kr {
+  font-family: var(--font-serif-kr);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    background-color: var(--washi);
+    color: var(--sumi);
+    font-family: var(--font-serif-kr);
+    overflow-x: hidden;
+  }
+
+  body {
+    /* Subtle washi paper texture using layered radial noise */
+    background-image:
+      radial-gradient(rgba(31, 41, 38, 0.035) 1px, transparent 1px),
+      radial-gradient(rgba(129, 123, 115, 0.05) 1px, transparent 1px),
+      radial-gradient(
+        1200px 800px at 20% -10%,
+        rgba(233, 165, 174, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 700px at 120% 110%,
+        rgba(31, 41, 38, 0.05),
+        transparent 60%
+      );
+    background-size:
+      3px 3px,
+      7px 7px,
+      auto,
+      auto;
+    background-position:
+      0 0,
+      1px 2px,
+      0 0,
+      0 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif-jp);
+    font-weight: 500;
+  }
+}

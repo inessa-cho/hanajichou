@@ -1,0 +1,11 @@
+services:
+  hanajichou:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hanajichou
+    restart: unless-stopped
+    ports:
+      - "8003:3000"
+    environment:
+      NODE_ENV: development
